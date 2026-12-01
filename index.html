@@ -10,6 +10,7 @@
   <script>try{const t=localStorage.getItem('portfolio-theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t}catch{}</script>
   <link rel="stylesheet" href="styles.css">
   <script src="portfolio.js" defer></script>
+  <script src="work-gallery.js" defer></script>
   <script src="script.js" defer></script>
 </head>
 <body>
@@ -30,22 +31,21 @@
   <main id="main">
     <section class="hero" id="home" aria-labelledby="hero-heading">
       <div class="hero-shade"></div>
-      <div class="container hero-content">
-        <p class="eyebrow">Video editing <span>·</span> Videography <span>·</span> Photography</p>
-        <h1 id="hero-heading">Multimedia<br>Practitioner<span>.</span></h1>
+      <div class="hero-content">
+        <h1 id="hero-heading">Multimedia<br>Practitioner</h1>
+        <p class="hero-specialties">Video Editing · Videography · Photography</p>
         <p class="hero-intro">Stories told through motion &amp; light.</p>
-        <p class="availability"><span aria-hidden="true"></span>Available for opportunities</p>
-        <div class="hero-actions">
-          <a class="button button-primary" href="#showreel">Watch showreel <span aria-hidden="true">↗</span></a>
-          <a class="button button-outline" id="resume-link" href="#resume-note">Download résumé <span aria-hidden="true">↓</span></a>
-        </div>
+        <p class="availability">Available for opportunities</p>
+        <a class="button button-primary" href="#showreel">Watch showreel</a>
       </div>
-      <div class="container hero-caption"><span>Motion. Moments. Perspective.</span><span>Scroll to explore ↓</span></div>
     </section>
-
-    <div class="container page-content" id="work">
+    <div class="container page-content">
+      <section class="section about-section" id="about" aria-labelledby="about-heading">
+        <div class="about-label"><h2 id="about-heading">About Me</h2></div>
+        <div class="about-copy"><p>I am an aspiring multimedia practitioner with specialties in video editing, videography, and photography. I am knowledgeable in using Adobe Creative Suite and Canon, Nikon, and Sony cameras. I am currently looking for a job.</p><p class="resume-note" id="resume-note">Résumé will be available here soon.</p></div>
+      </section>
       <section class="section showreel-section" id="showreel" aria-labelledby="showreel-heading">
-        <div class="section-heading"><div><p class="section-kicker">01 / Motion</p><h2 id="showreel-heading">Featured showreel</h2></div><span class="section-aside">A glimpse into my work</span></div>
+        <div class="section-heading"><h2 id="showreel-heading">Featured Showreel</h2></div>
         <div class="video-shell" id="video-shell">
           <img src="assets/showreel.jpg" alt="Coastal landscape used as a sample showreel cover" width="1600" height="900">
           <div class="video-cover">
@@ -57,38 +57,37 @@
         <p class="setup-note" id="showreel-note">Showreel coming soon. This preview uses a sample cover image.</p>
       </section>
 
-      <section class="section video-projects-section" id="video-editing" aria-labelledby="video-projects-heading">
-        <div class="section-heading"><div><p class="section-kicker">02 / Selected edits</p><h2 id="video-projects-heading">Video Editing</h2></div><span class="section-aside">Individual projects &amp; visual stories</span></div>
-        <div class="video-projects" id="video-projects"></div>
-        <p class="video-empty" id="video-empty">Selected video projects coming soon.</p>
-        <noscript><p>Enable JavaScript to watch individual video projects.</p></noscript>
-      </section>
-
-      <section class="section photography-section" aria-labelledby="photography-heading">
-        <div class="section-heading"><div><p class="section-kicker">03 / Still</p><h2 id="photography-heading">Photography</h2></div><span class="section-aside">A different way of seeing</span></div>
-        <div class="gallery-toolbar"><div class="filters" role="group" aria-label="Filter photography"><button class="filter active" data-filter="All" aria-pressed="true">All</button></div><span class="photo-count" aria-live="polite" id="photo-count"></span></div>
-        <div class="gallery" id="gallery"></div>
-        <noscript><p>Enable JavaScript to browse the photography gallery and play the embedded showreel.</p></noscript>
+      <section class="section selected-work" id="work" aria-labelledby="work-heading">
+        <div class="work-heading">
+          <h2 id="work-heading">Selected Work</h2>
+          <div class="work-controls">
+            <div class="media-filters" role="group" aria-label="Filter work by media type"></div>
+            <span class="work-count" aria-live="polite" id="work-count"></span>
+          </div>
+        </div>
+        <div class="category-filters" role="group" aria-label="Filter work by category"></div>
+        <div class="work-masonry" id="work-gallery"></div>
+        <p class="work-empty" id="work-empty" hidden>No work in this category yet. Explore another filter.</p>
+        <noscript><p>Enable JavaScript to browse the collection and play videos.</p></noscript>
         <p class="sample-note" id="sample-note">Sample imagery for layout preview. Your photographs will replace these images.</p>
-      </section>
-
-      <section class="section about-section" id="about" aria-labelledby="about-heading">
-        <div class="about-label"><p class="section-kicker">04 / Behind the work</p><h2 id="about-heading">About Me</h2></div>
-        <div class="about-copy"><p>I am an aspiring multimedia practitioner with specialties in video editing, videography, and photography. I am knowledgeable in using Adobe Creative Suite and Canon, Nikon, and Sony cameras. I am currently looking for a job.</p><p class="resume-note" id="resume-note">Résumé will be available here soon.</p></div>
-      </section>
-
-      <section class="contact-section" id="contact" aria-labelledby="contact-heading">
-        <div><p class="section-kicker">Have an opportunity in mind?</p><h2 id="contact-heading">Let’s work together<span>.</span></h2></div>
-        <div class="contact-actions" id="contact-actions"><p class="contact-placeholder">Contact details coming soon.</p></div>
       </section>
     </div>
   </main>
+  <aside class="contact-bar" id="contact" aria-labelledby="contact-heading">
+    <div class="container contact-bar-inner">
+      <h2 id="contact-heading">Let’s work together.</h2>
+      <div class="contact-bar-buttons">
+        <div class="contact-actions" id="contact-actions"><p class="contact-placeholder">Contact details coming soon.</p></div>
+        <a class="button button-outline" id="resume-link" href="#resume-note"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></svg>Download résumé</a>
+      </div>
+    </div>
+  </aside>
   <footer class="container footer"><span>© <span id="year"></span> <span data-display-name>YOUR NAME</span></span><span>Video · Photography · Visual stories</span><a href="#home">Back to top ↑</a></footer>
 
-  <dialog class="lightbox" id="lightbox" aria-label="Photograph viewer">
-    <div class="lightbox-toolbar"><span id="lightbox-counter"></span><button class="icon-button" id="close-lightbox" type="button" aria-label="Close photograph viewer">✕</button></div>
-    <div class="lightbox-stage"><button class="icon-button previous" id="previous-photo" aria-label="Previous photograph" type="button">←</button><img id="lightbox-image" alt=""><button class="icon-button next" id="next-photo" aria-label="Next photograph" type="button">→</button></div>
-    <div class="lightbox-caption"><p id="lightbox-title"></p><span id="lightbox-category"></span></div>
+  <dialog class="work-viewer" id="work-viewer" aria-labelledby="viewer-title">
+    <div class="viewer-toolbar"><span id="viewer-counter"></span><button class="icon-button" id="close-viewer" type="button" aria-label="Close work viewer">✕</button></div>
+    <div class="viewer-stage"><button class="icon-button" id="previous-work" aria-label="Previous work" type="button">‹</button><div id="viewer-media"></div><button class="icon-button" id="next-work" aria-label="Next work" type="button">›</button></div>
+    <div class="viewer-details"><div><p class="viewer-category" id="viewer-category"></p><h3 id="viewer-title"></h3><p id="viewer-role"></p><p id="viewer-description"></p></div><div id="viewer-link"></div></div>
   </dialog>
 </body>
 </html>

@@ -1,5 +1,13 @@
 # Sample image sources
 
+## Generated hero background
+
+`hero-filmmaker.png` is AI-generated sample imagery, produced with the built-in image generation tool for this mockup implementation. It is not artwork by the portfolio owner. Replace it with your own work still before presenting it as your videography.
+
+Prompt: Generate a wide cinematic website hero background photograph, no text or graphics, approximately 3:1 framing. A young adult filmmaker seen from behind on the right with a cinema camera on a tripod, filming rugged coastline at sunset. Moody orange/pink sky, deep blue-gray ocean and coastal hills. Right-third subject; uncluttered dark coastal landscape on the left for cream text. Natural documentary photography, cinematic color grading and subtle film texture. No logos, captions, watermark, UI or typography.
+
+## Downloaded samples
+
 These downloaded Unsplash images are temporary layout examples. They are not artwork by the portfolio owner. Replace them with your own photographs and stills before using the site for applications.
 
 | File | Source |

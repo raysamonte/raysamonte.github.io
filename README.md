@@ -1,8 +1,12 @@
 # Static multimedia portfolio
 
-Cream and burgundy portfolio with responsive layouts, device-aware light/dark themes, a YouTube showreel, photo filters and a keyboard-accessible image viewer. Plain HTML, CSS and JavaScript: no framework, build, dependencies, database or application server.
+Cream and burgundy portfolio with responsive layouts, device-aware light/dark themes, a YouTube showreel and a Pinterest-inspired mixed-media masonry collection. Plain HTML, CSS and JavaScript: no framework, build, dependencies, database or application server.
 
 ## Preview
+
+The revised page follows **Hero Banner → About Me → Featured Showreel → Selected Work**. The hero has one Watch showreel button. A fixed bottom contact bar includes the configured email action and résumé download. The page reserves the bar's actual height so it does not cover the last works or footer. The showreel caption has been removed.
+
+The collection contains **23 video slots and 18 photo slots (41 total)**. Two videos have URLs and ten photos contain sample images. The remaining 21 video slots and eight photo slots are marked coming soon. Fill each with your real title, media URL/file, poster and role where relevant, then remove `placeholder: true`. The featured showreel is separate from the collection's counts. The four previously archived sample photos have been restored without duplication.
 
 Open `index.html` in a browser. For embedded YouTube playback, serve over HTTP instead of opening a file URL. From this folder, if Node is installed:
 
@@ -18,7 +22,7 @@ Edit `portfolio.js`:
 
 - `name`: your professional display name.
 - `youtubeUrl`: your YouTube watch/share/embed URL. The player loads only when Play is clicked. Allow embedding on YouTube. Until configured, the page clearly says the showreel is coming soon.
-- `videos`: individual edited projects displayed in the **Video Editing** section below the showreel. Add your own entries:
+- `videos`: individual edited projects displayed alongside photos in **Selected Work**. Add your own entries:
 
   ```js
   videos: [
@@ -32,12 +36,16 @@ Edit `portfolio.js`:
   ],
   ```
 
-  Add the cover image to `assets/`, or omit `poster` for a plain player cover. Add more objects for more videos. Playback happens on the page; no backend is needed. An empty list displays a coming-soon message. A missing or invalid URL produces a disabled player rather than a broken embed.
+  Add the cover image to `assets/`, or omit `poster` for a plain player cover. Add more objects for more videos. Playback opens in the page's media viewer. A missing or invalid URL shows a coming-soon message. Alternatively use `src: 'assets/your-video.mp4'` instead of `youtubeUrl` for a local video with native playback controls. Large videos are better kept on YouTube than in the GitHub repository.
+
+  Optional `category: 'Short Films'` creates a category filter. Optional `aspectRatio: '9/16'` makes a portrait video card; otherwise video cards are landscape.
 - `resumeUrl`: add your PDF inside `assets/` and enter its relative path.
 - `email`, `linkedinUrl`: your public contact details. Empty values show a coming-soon message rather than a broken link.
-- `photos`: replace the sample files with your own images. Set titles, categories and meaningful alt text; set `sample: false`. Category buttons are automatic. Optional `fullSrc` can point to a larger copy for the lightbox.
+- `photos`: replace the sample files with your own images. Set titles, categories and meaningful alt text; set `sample: false`. Category buttons are automatic. Optional `fullSrc` can point to a larger copy for the viewer. Photos retain their natural proportions. Optional `width` and `height` reserve image space while loading; optional `aspectRatio: '3/4'` deliberately crops a card.
 
-Replace `assets/hero.jpg` with a still from your work, and `assets/showreel.jpg` with your own video cover. To use another filename, edit the hero background in `styles.css` or the cover in `index.html`. The introduction is in `index.html`.
+The collection mixes two photographs followed by a video, then displays the remaining videos. All / Videos / Photos filters show actual entry counts. CSS columns adapt from five on desktop to two on phones. Closing or navigating the viewer stops the previous video.
+
+Replace `assets/showreel.jpg` with your own video cover, or change its path in `index.html`. Replace the generated sample `assets/hero-filmmaker.png` with a still from your work, or change the hero background in `styles.css`. The introduction is in `index.html`.
 
 Sample photographs are layout placeholders, not the portfolio owner's artwork. See `assets/CREDITS.md`. The gallery sample notice disappears after all entries have `sample: false`. Remove placeholder artwork only after adding your own photographs.
 
@@ -54,7 +62,7 @@ The first visit follows device preference. The navigation theme button switches 
 ## Publish on GitHub Pages
 
 1. Create a GitHub account and a public repository, such as `portfolio`.
-2. Upload `index.html`, `styles.css`, `script.js`, `portfolio.js`, `.nojekyll` and the `assets` folder to the repository root. Keep folder structure intact. `preview.mjs` is not required for hosting.
+2. Upload `index.html`, `styles.css`, `script.js`, `work-gallery.js`, `portfolio.js`, `.nojekyll` and the `assets` folder to the repository root. Keep folder structure intact. `preview.mjs` is not required for hosting.
 3. Open repository **Settings → Pages**. Choose **Deploy from a branch**, your main branch and **/(root)**, then save.
 4. GitHub will provide the portfolio URL after deployment. Relative asset links work for both project sites and a `username.github.io` repository.
 
