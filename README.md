@@ -4,9 +4,13 @@ Cream and burgundy portfolio with responsive layouts, device-aware light/dark th
 
 ## Preview
 
+The main menu is **About → Work**; contact and résumé actions remain in the fixed bottom bar. About Me now uses a rounded grayscale portrait on the left, a vertical divider and the biography on the right. The heading uses the same sans-serif size and weight as Featured Showreel. The layout stacks on phones.
+
+The user's updated biography in `index.html` is preserved. The current About Me portrait is a labeled sample: replace `assets/portrait-2.jpg` in the `.about-portrait` image with your own photo and update the alt text and caption.
+
 The revised page follows **Hero Banner → About Me → Featured Showreel → Selected Work**. The hero has one Watch showreel button. A fixed bottom contact bar includes the configured email action and résumé download. The page reserves the bar's actual height so it does not cover the last works or footer. The showreel caption has been removed.
 
-The collection contains **23 video slots and 18 photo slots (41 total)**. Two videos have URLs and ten photos contain sample images. The remaining 21 video slots and eight photo slots are marked coming soon. Fill each with your real title, media URL/file, poster and role where relevant, then remove `placeholder: true`. The featured showreel is separate from the collection's counts. The four previously archived sample photos have been restored without duplication.
+The collection contains **34 videos and 18 photo slots (52 total)**. The videos include 26 YouTube entries, seven Facebook entries and one TikTok entry. Ten photos contain sample images and eight photo slots are marked coming soon. The featured showreel is separate from the collection's counts.
 
 Open `index.html` in a browser. For embedded YouTube playback, serve over HTTP instead of opening a file URL. From this folder, if Node is installed:
 
@@ -36,7 +40,9 @@ Edit `portfolio.js`:
   ],
   ```
 
-  Add the cover image to `assets/`, or omit `poster` for a plain player cover. Add more objects for more videos. Playback opens in the page's media viewer. A missing or invalid URL shows a coming-soon message. Alternatively use `src: 'assets/your-video.mp4'` instead of `youtubeUrl` for a local video with native playback controls. Large videos are better kept on YouTube than in the GitHub repository.
+  Add the cover image to `assets/`, or omit `poster` to use a consistent random placeholder from [Lorem Picsum](https://picsum.photos/). If the service is unavailable, the card uses the local image set in `videoCoverFallback`. Playback opens in the page's media viewer. A missing or invalid URL shows a coming-soon message. Alternatively use `src: 'assets/your-video.mp4'` instead of `youtubeUrl` for a local video with native playback controls.
+
+  Use `externalUrl` for a Facebook or TikTok video. The viewer opens the supplied link in a new tab when the visitor selects the platform button.
 
   Optional `category: 'Short Films'` creates a category filter. Optional `aspectRatio: '9/16'` makes a portrait video card; otherwise video cards are landscape.
 - `resumeUrl`: add your PDF inside `assets/` and enter its relative path.
@@ -66,4 +72,4 @@ The first visit follows device preference. The navigation theme button switches 
 3. Open repository **Settings → Pages**. Choose **Deploy from a branch**, your main branch and **/(root)**, then save.
 4. GitHub will provide the portfolio URL after deployment. Relative asset links work for both project sites and a `username.github.io` repository.
 
-No deployment has been performed automatically. YouTube is the only runtime third-party service and loads after a user clicks Play; gallery photographs are local files. System fonts avoid external font requests.
+YouTube embeds load on demand. Facebook and TikTok open in new tabs when visitors select their links. Gallery photographs are local files. System fonts avoid external font requests.

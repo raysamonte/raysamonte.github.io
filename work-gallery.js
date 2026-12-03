@@ -30,6 +30,24 @@ window.mountWorkGallery = ({ config, safeUrl, youtubeId, loadYoutube, youtubeLin
   const gallery = $('#work-gallery');
   const categoryOf = item => item.category || (item.type === 'video' ? 'Video Editing' : 'Photography');
   const titleOf = item => item.title || (item.type === 'video' ? 'Video project' : 'Photograph');
+  const externalPlatforms = new Map([
+    ['facebook.com', 'Facebook'],
+    ['tiktok.com', 'TikTok'],
+    ['vt.tiktok.com', 'TikTok']
+  ]);
+  function externalVideoLink(value) {
+    if (!value) return null;
+    let url;
+    try { url = new URL(value); } catch { return null; }
+    if (url.protocol !== 'https:' || url.username || url.password || url.port) return null;
+    const platform = externalPlatforms.get(url.hostname.replace(/^www\./, ''));
+    if (!platform) return null;
+    const link = make('a', 'button button-outline', `Watch on ${platform}`);
+    link.href = url.href;
+    link.target = '_blank';
+    link.rel = 'noopener noreferrer';
+    return link;
+  }
   function filterButton(label, active, action) {
     const button = make('button', `work-filter${active ? ' active' : ''}`, label);
     button.type = 'button';
@@ -72,11 +90,31 @@ window.mountWorkGallery = ({ config, safeUrl, youtubeId, loadYoutube, youtubeLin
       const button = make('button', 'work-card-open');
       button.type = 'button';
       button.setAttribute('aria-label', `${item.type === 'video' ? 'Watch' : 'Enlarge'} ${titleOf(item)}${item.sample ? ' (sample image)' : ''}`);
-      const poster = item.type === 'photo' ? item.src : item.poster;
-      if (safeUrl(poster)) {
-        const image = make('img'); image.src = poster; image.alt = item.alt || titleOf(item);
+      let poster = safeUrl(item.type === 'photo' ? item.src : item.poster);
+      const generatedCover = !poster && item.type === 'video' && !item.placeholder
+        && (item.youtubeUrl || item.externalUrl || item.src);
+      if (generatedCover) {
+        const seed = encodeURIComponent(`${categoryOf(item)}-${titleOf(item)}`);
+        const size = item.aspectRatio === '9/16' ? '360/640' : '640/400';
+        poster = `https://picsum.photos/seed/${seed}/${size}`;
+      }
+      if (poster) {
+        const image = make('img');
+        image.alt = generatedCover ? '' : item.alt || titleOf(item);
         image.loading = 'lazy'; image.decoding = 'async';
         if (Number(item.width) > 0 && Number(item.height) > 0) { image.width = item.width; image.height = item.height; }
+        if (generatedCover) {
+          image.referrerPolicy = 'no-referrer';
+          const fallback = safeUrl(config.videoCoverFallback);
+          image.addEventListener('error', () => {
+            if (fallback && image.getAttribute('src') !== fallback) image.src = fallback;
+            else {
+              image.remove();
+              button.classList.add('no-poster');
+            }
+          });
+        }
+        image.src = poster;
         button.append(image);
       } else button.classList.add('no-poster');
       // Optional ratio supports portrait reels or deliberately cropped photo cards.
@@ -140,7 +178,14 @@ window.mountWorkGallery = ({ config, safeUrl, youtubeId, loadYoutube, youtubeLin
         video.controls = true; video.playsInline = true; video.preload = 'metadata';
         if (safeUrl(item.poster)) video.poster = item.poster;
         media.append(video);
-      } else media.append(make('p', 'viewer-coming-soon', 'This video is coming soon.'));
+      } else {
+        const link = externalVideoLink(item.externalUrl);
+        if (link) {
+          const panel = make('div', 'viewer-external');
+          panel.append(link);
+          media.append(panel);
+        } else media.append(make('p', 'viewer-coming-soon', 'This video is coming soon.'));
+      }
     }
   }
   function move(direction) {

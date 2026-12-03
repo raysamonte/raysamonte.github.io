@@ -7,9 +7,9 @@ const path = require('node:path');
 // A small DOM fixture checks interaction state without a browser dependency.
 class Element {
   constructor(tag = 'div') {
-    this.tag = tag; this.children = []; this.events = {}; this.attrs = {};
-    this.style = {}; this.className = ''; this.textContent = '';
-    this.classList = { add: name => { this.className += ` ${name}`; }, remove() {} };
+    this.tag = tag; this.children = []; this.events = {}; this.attrs = {}; this.dataset = {};
+    this.style = { setProperty() {} }; this.className = ''; this.textContent = '';
+    this.classList = { add: name => { this.className += ` ${name}`; }, remove() {}, toggle() {} };
   }
   append(...children) { this.children.push(...children); }
   replaceChildren(...children) { this.children = children; }
@@ -21,12 +21,13 @@ class Element {
   close() { this.open = false; this.events.close?.(); }
   focus() { this.focused = true; }
   pause() { this.paused = true; }
+  getBoundingClientRect() { return { height: 96 }; }
 }
 function setup(config) {
   const nodes = {};
   const get = selector => nodes[selector] ||= new Element();
   const calls = [];
-  const context = { window: {}, document: { querySelector: get, createElement: tag => new Element(tag), body: new Element() } };
+  const context = { window: {}, URL, document: { querySelector: get, createElement: tag => new Element(tag), body: new Element() } };
   vm.createContext(context);
   vm.runInContext(fs.readFileSync(path.join(__dirname, '../work-gallery.js'), 'utf8'), context);
   context.window.mountWorkGallery({ config,
@@ -100,6 +101,31 @@ test('handles empty and invalid input without broken cards', () => {
   assert.equal(get('#work-count').textContent, '0 works');
 });
 
+test('social videos open their original URLs and clear the preceding embed', () => {
+  const facebook = 'https://www.facebook.com/share/r/1AQMbKwTnc/?mibextid=wwXIfr';
+  const tiktok = 'https://vt.tiktok.com/ZSs9rK6s4/';
+  const { get } = setup({ videos: [
+    ...videos, { externalUrl: facebook }, { externalUrl: tiktok },
+    { externalUrl: 'https://facebook.com.example.test/share/r/123' }
+  ] });
+  get('#work-gallery').children[0].children[0].click();
+  const media = get('#viewer-media');
+  assert.equal(media.querySelectorAll('iframe').length, 1);
+  for (const [url, platform] of [[facebook, 'Facebook'], [tiktok, 'TikTok']]) {
+    get('#next-work').click();
+    assert.equal(media.querySelectorAll('iframe').length, 0);
+    assert.equal(get('#viewer-link').children.length, 0);
+    const [link] = media.querySelectorAll('a');
+    assert.equal(link.href, url);
+    assert.equal(link.textContent, `Watch on ${platform}`);
+    assert.equal(link.target, '_blank');
+    assert.equal(link.rel, 'noopener noreferrer');
+  }
+  get('#next-work').click();
+  assert.equal(media.querySelectorAll('a').length, 0);
+  assert.equal(media.children[0].textContent, 'This video is coming soon.');
+});
+
 test('page loads gallery before controller and all local references exist', () => {
   const root = path.join(__dirname, '..');
   const html = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
@@ -119,6 +145,14 @@ test('approved page order, persistent resume control, and requested content volu
   assert.match(hero, /Watch showreel/);
   assert.ok(!hero.includes('Download résumé'));
   assert.ok(!html.includes('A glimpse into my work'));
+  const nav = html.match(/<nav\b[^>]*>([\s\S]*?)<\/nav>/)[1];
+  assert.deepEqual([...nav.matchAll(/href="#([^"]+)"/g)].map(match => match[1]), ['about', 'work']);
+  const about = html.slice(html.indexOf('id="about"'), html.indexOf('id="showreel"'));
+  assert.match(about, /class="about-portrait"/);
+  assert.match(about, /id="about-heading">About Me/);
+  assert.match(about, /Raymharc Samonte is a videographer/);
+  assert.match(about, /KaptureCast Ventures, Inc/);
+  assert.ok(!about.includes('An aspiring multimedia practitioner with a passion'));
   assert.equal((html.match(/id="resume-link"/g) || []).length, 1);
   const bar = html.slice(html.indexOf('<aside class="contact-bar"'), html.indexOf('</aside>'));
   assert.match(bar, /id="resume-link"/);
@@ -126,16 +160,21 @@ test('approved page order, persistent resume control, and requested content volu
   const context = { window: {} };
   vm.runInNewContext(fs.readFileSync(path.join(root, 'portfolio.js'), 'utf8'), context);
   const config = context.window.PORTFOLIO;
-  assert.equal(config.videos.length, 23);
+  assert.equal(config.videos.length, 34);
   assert.equal(config.photos.length, 18);
   assert.equal(config.additionalPhotos.length, 0);
-  assert.equal(config.videos.filter(item => item.placeholder).length, 21);
+  assert.equal(config.videos.filter(item => item.placeholder).length, 0);
   assert.equal(config.photos.filter(item => item.placeholder).length, 8);
   assert.equal(new Set(config.photos.filter(item => item.src).map(item => item.src)).size, 10);
   assert.ok(fs.existsSync(path.join(root, config.resumeUrl)));
   const { get } = setup(config);
-  assert.deepEqual(get('.media-filters').children.map(el => el.textContent), ['All (41)', 'Videos (23)', 'Photos (18)']);
-  assert.equal(get('#work-gallery').children.length, 41);
+  assert.deepEqual(get('.media-filters').children.map(el => el.textContent), ['All (52)', 'Videos (34)', 'Photos (18)']);
+  assert.equal(get('#work-gallery').children.length, 52);
+  get('.media-filters').children[1].click();
+  for (const [category, count] of Object.entries({ KCVI: 10, 'ABS-CBN': 4, CORNERSTONE: 4, FILM: 3, 'PERSONAL VIDEOS': 11 })) {
+    get('.category-filters').children.find(button => button.textContent === category).click();
+    assert.equal(get('#work-count').textContent, `${count} works`);
+  }
   const css = fs.readFileSync(path.join(root, 'styles.css'), 'utf8');
   assert.match(css, /\.contact-bar\{position:fixed;bottom:0/);
   assert.match(css, /padding-bottom:calc\(var\(--contact-bar-height\)/);
@@ -150,4 +189,22 @@ test('empty photo slots have a coming-soon viewer rather than a broken image', (
   card.click();
   assert.equal(get('#viewer-media').children[0].textContent, 'This photograph is coming soon.');
   assert.equal(get('#viewer-media').querySelectorAll('img').length, 0);
+});
+
+test('controller initializes gallery and resume when the optional resume note is absent', () => {
+  const root = path.join(__dirname, '..');
+  const nodes = {};
+  const get = selector => selector === '#resume-note' ? null : (nodes[selector] ||= new Element());
+  let mounted = false;
+  const context = {
+    window: { PORTFOLIO: { name: 'Ray Samonte', resumeUrl: 'assets/resume.pdf' },
+      mountWorkGallery() { mounted = true; }, addEventListener() {} },
+    document: { querySelector: get, querySelectorAll: () => [], createElement: tag => new Element(tag), documentElement: new Element(), body: new Element() },
+    matchMedia: () => ({ matches: false, addEventListener() {} }),
+    URL, Date, location: { href: 'https://raysamonte.github.io/', origin: 'https://raysamonte.github.io', protocol: 'https:' }
+  };
+  vm.runInNewContext(fs.readFileSync(path.join(root, 'script.js'), 'utf8'), context);
+  assert.equal(mounted, true);
+  assert.equal(get('#resume-link').href, 'https://raysamonte.github.io/assets/resume.pdf');
+  assert.equal(get('#resume-link').attrs.download, '');
 });

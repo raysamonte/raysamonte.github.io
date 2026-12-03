@@ -43,7 +43,8 @@
   if (resumeUrl) {
     $('#resume-link').href = resumeUrl;
     $('#resume-link').setAttribute('download', '');
-    $('#resume-note').hidden = true;
+    const resumeNote = $('#resume-note');
+    if (resumeNote) resumeNote.hidden = true;
   }
   const contact = $('#contact-actions');
   if (config.email && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(config.email)) {
