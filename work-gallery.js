@@ -48,6 +48,21 @@ window.mountWorkGallery = ({ config, safeUrl, youtubeId, loadYoutube, youtubeLin
     link.rel = 'noopener noreferrer';
     return link;
   }
+  function socialPlayerUrl(value) {
+    if (!value) return null;
+    let post;
+    try { post = new URL(value); } catch { return null; }
+    if (post.protocol !== 'https:' || post.username || post.password || post.port) return null;
+    const host = post.hostname.replace(/^www\./, '');
+    if (host === 'facebook.com' && /^\/(?:reel|[^/]+\/videos)\/\d+\/?$/.test(post.pathname)) {
+      const player = new URL('https://www.facebook.com/plugins/video.php');
+      player.searchParams.set('href', `https://www.facebook.com${post.pathname}`);
+      player.searchParams.set('show_text', 'false');
+      return player.href;
+    }
+    const id = host === 'tiktok.com' && post.pathname.match(/^\/@[^/]+\/video\/(\d+)\/?$/)?.[1];
+    return id ? `https://www.tiktok.com/player/v1/${id}` : null;
+  }
   function filterButton(label, active, action) {
     const button = make('button', `work-filter${active ? ' active' : ''}`, label);
     button.type = 'button';
@@ -145,7 +160,7 @@ window.mountWorkGallery = ({ config, safeUrl, youtubeId, loadYoutube, youtubeLin
   }
   function clearMedia() {
     $('#viewer-media').querySelectorAll('video').forEach(video => video.pause());
-    // Removing the iframe stops YouTube audio on close and navigation.
+    // Removing the iframe stops embedded playback on close and navigation.
     $('#viewer-media').replaceChildren();
     $('#viewer-link').replaceChildren();
   }
@@ -180,7 +195,19 @@ window.mountWorkGallery = ({ config, safeUrl, youtubeId, loadYoutube, youtubeLin
         media.append(video);
       } else {
         const link = externalVideoLink(item.externalUrl);
-        if (link) {
+        const player = socialPlayerUrl(item.videoPostUrl);
+        if (link && player) {
+          const shell = make('div', 'video-shell');
+          if (item.aspectRatio === '9/16') shell.classList.add('video-shell-portrait');
+          const frame = make('iframe');
+          frame.title = titleOf(item);
+          frame.allow = 'fullscreen; picture-in-picture; encrypted-media';
+          frame.allowFullscreen = true;
+          frame.src = player;
+          shell.append(frame);
+          media.append(shell);
+          $('#viewer-link').append(link);
+        } else if (link) {
           const panel = make('div', 'viewer-external');
           panel.append(link);
           media.append(panel);

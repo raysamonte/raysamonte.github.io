@@ -42,7 +42,7 @@ Edit `portfolio.js`:
 
   Add the cover image to `assets/`, or omit `poster` to use a consistent random placeholder from [Lorem Picsum](https://picsum.photos/). If the service is unavailable, the card uses the local image set in `videoCoverFallback`. Playback opens in the page's media viewer. A missing or invalid URL shows a coming-soon message. Alternatively use `src: 'assets/your-video.mp4'` instead of `youtubeUrl` for a local video with native playback controls.
 
-  Use `externalUrl` for a Facebook or TikTok video. The viewer opens the supplied link in a new tab when the visitor selects the platform button.
+  Use `externalUrl` for the Facebook or TikTok watch button and `videoPostUrl` for the full public Facebook video or Reel URL or TikTok post URL. The player loads when a visitor opens the card, and the watch button opens the original link in a new tab.
 
   Optional `category: 'Short Films'` creates a category filter. Optional `aspectRatio: '9/16'` makes a portrait video card; otherwise video cards are landscape.
 - `resumeUrl`: add your PDF inside `assets/` and enter its relative path.
@@ -72,4 +72,4 @@ The first visit follows device preference. The navigation theme button switches 
 3. Open repository **Settings → Pages**. Choose **Deploy from a branch**, your main branch and **/(root)**, then save.
 4. GitHub will provide the portfolio URL after deployment. Relative asset links work for both project sites and a `username.github.io` repository.
 
-YouTube embeds load on demand. Facebook and TikTok open in new tabs when visitors select their links. Gallery photographs are local files. System fonts avoid external font requests.
+YouTube, Facebook and TikTok embeds load on demand. Their direct watch links open in new tabs. Gallery photographs are local files. System fonts avoid external font requests.

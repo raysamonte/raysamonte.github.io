@@ -46,6 +46,7 @@ window.PORTFOLIO = {
       "title": "KUNG IKAW ANG TATANUNGIN",
       "category": "KCVI",
       "externalUrl": "https://www.facebook.com/share/r/1AFwKD4jrd/",
+      "videoPostUrl": "https://www.facebook.com/reel/848038674440486/",
       "aspectRatio": "9/16"
     },
     {
@@ -81,34 +82,40 @@ window.PORTFOLIO = {
     {
       "title": "EJ Obiena 1",
       "category": "ABS-CBN",
-      "externalUrl": "https://www.facebook.com/share/v/1FozvPfmX5/"
+      "externalUrl": "https://www.facebook.com/share/v/1FozvPfmX5/",
+      "videoPostUrl": "https://www.facebook.com/patrolngpilipino/videos/861973589212028/"
     },
     {
       "title": "Carlos Yulo 1",
       "category": "ABS-CBN",
-      "externalUrl": "https://www.facebook.com/share/v/1buEfiGJdg/"
+      "externalUrl": "https://www.facebook.com/share/v/1buEfiGJdg/",
+      "videoPostUrl": "https://www.facebook.com/abscbnNEWS/videos/533483816002737/"
     },
     {
       "title": "EDSA",
       "category": "ABS-CBN",
-      "externalUrl": "https://www.facebook.com/share/v/1ENQdZHCdv/"
+      "externalUrl": "https://www.facebook.com/share/v/1ENQdZHCdv/",
+      "videoPostUrl": "https://www.facebook.com/patrolngpilipino/videos/1163721432128183/"
     },
     {
       "title": "Cinema",
       "category": "ABS-CBN",
       "externalUrl": "https://www.facebook.com/share/r/1FFnbrz5dJ/",
+      "videoPostUrl": "https://www.facebook.com/reel/1181638877185726/",
       "aspectRatio": "9/16"
     },
     {
       "title": "KZ",
       "category": "CORNERSTONE",
       "externalUrl": "https://www.facebook.com/share/r/1EvPjcCAL3/",
+      "videoPostUrl": "https://www.facebook.com/reel/198368619743098/",
       "aspectRatio": "9/16"
     },
     {
       "title": "TJ Monterde",
       "category": "CORNERSTONE",
       "externalUrl": "https://www.facebook.com/share/r/1AQMbKwTnc/?mibextid=wwXIfr",
+      "videoPostUrl": "https://www.facebook.com/reel/682999410390404/",
       "aspectRatio": "9/16"
     },
     {
@@ -120,6 +127,7 @@ window.PORTFOLIO = {
       "title": "G22",
       "category": "CORNERSTONE",
       "externalUrl": "https://vt.tiktok.com/ZSs9rK6s4/",
+      "videoPostUrl": "https://www.tiktok.com/@g22official/video/7274940190639000838",
       "aspectRatio": "9/16"
     },
     {

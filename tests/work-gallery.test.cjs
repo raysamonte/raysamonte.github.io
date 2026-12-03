@@ -171,6 +171,24 @@ test('approved page order, persistent resume control, and requested content volu
   assert.deepEqual(get('.media-filters').children.map(el => el.textContent), ['All (52)', 'Videos (34)', 'Photos (18)']);
   assert.equal(get('#work-gallery').children.length, 52);
   get('.media-filters').children[1].click();
+  const socialVideos = config.videos.filter(item => item.externalUrl);
+  assert.equal(socialVideos.length, 8);
+  for (const item of socialVideos) {
+    const card = get('#work-gallery').children[config.videos.indexOf(item)];
+    card.children[0].click();
+    const [frame] = get('#viewer-media').querySelectorAll('iframe');
+    assert.equal(frame.title, item.title);
+    const player = new URL(frame.src);
+    if (item.title === 'G22') {
+      assert.equal(player.href, 'https://www.tiktok.com/player/v1/7274940190639000838');
+    } else {
+      assert.equal(player.origin + player.pathname, 'https://www.facebook.com/plugins/video.php');
+      assert.equal(player.searchParams.get('href'), item.videoPostUrl);
+    }
+    assert.equal(get('#viewer-link').children[0].href, item.externalUrl);
+    get('#close-viewer').click();
+    assert.equal(get('#viewer-media').querySelectorAll('iframe').length, 0);
+  }
   for (const [category, count] of Object.entries({ KCVI: 10, 'ABS-CBN': 4, CORNERSTONE: 4, FILM: 3, 'PERSONAL VIDEOS': 11 })) {
     get('.category-filters').children.find(button => button.textContent === category).click();
     assert.equal(get('#work-count').textContent, `${count} works`);
