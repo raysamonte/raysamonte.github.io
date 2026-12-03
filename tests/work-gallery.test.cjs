@@ -177,15 +177,21 @@ test('approved page order, persistent resume control, and requested content volu
     const card = get('#work-gallery').children[config.videos.indexOf(item)];
     card.children[0].click();
     const [frame] = get('#viewer-media').querySelectorAll('iframe');
-    assert.equal(frame.title, item.title);
-    const player = new URL(frame.src);
     if (item.title === 'G22') {
-      assert.equal(player.href, 'https://www.tiktok.com/player/v1/7274940190639000838');
+      assert.equal(frame, undefined);
+      const [link] = get('#viewer-media').querySelectorAll('a');
+      assert.equal(link.textContent, 'Watch on TikTok');
+      assert.equal(link.href, 'https://www.tiktok.com/@g22official/video/7274940190639000838');
     } else {
+      assert.equal(frame.title, item.title);
+      const shell = get('#viewer-media').children[0];
+      assert.match(shell.className, /\bvideo-shell-social\b/);
+      if (item.title === 'EDSA') assert.match(shell.className, /\bvideo-shell-portrait\b/);
+      const player = new URL(frame.src);
       assert.equal(player.origin + player.pathname, 'https://www.facebook.com/plugins/video.php');
       assert.equal(player.searchParams.get('href'), item.videoPostUrl);
+      assert.equal(get('#viewer-link').children[0].href, item.externalUrl);
     }
-    assert.equal(get('#viewer-link').children[0].href, item.externalUrl);
     get('#close-viewer').click();
     assert.equal(get('#viewer-media').querySelectorAll('iframe').length, 0);
   }

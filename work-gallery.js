@@ -197,7 +197,7 @@ window.mountWorkGallery = ({ config, safeUrl, youtubeId, loadYoutube, youtubeLin
         const link = externalVideoLink(item.externalUrl);
         const player = socialPlayerUrl(item.videoPostUrl);
         if (link && player) {
-          const shell = make('div', 'video-shell');
+          const shell = make('div', 'video-shell video-shell-social');
           if (item.aspectRatio === '9/16') shell.classList.add('video-shell-portrait');
           const frame = make('iframe');
           frame.title = titleOf(item);

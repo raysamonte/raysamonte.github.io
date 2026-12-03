@@ -95,7 +95,8 @@ window.PORTFOLIO = {
       "title": "EDSA",
       "category": "ABS-CBN",
       "externalUrl": "https://www.facebook.com/share/v/1ENQdZHCdv/",
-      "videoPostUrl": "https://www.facebook.com/patrolngpilipino/videos/1163721432128183/"
+      "videoPostUrl": "https://www.facebook.com/patrolngpilipino/videos/1163721432128183/",
+      "aspectRatio": "9/16"
     },
     {
       "title": "Cinema",
@@ -126,8 +127,7 @@ window.PORTFOLIO = {
     {
       "title": "G22",
       "category": "CORNERSTONE",
-      "externalUrl": "https://vt.tiktok.com/ZSs9rK6s4/",
-      "videoPostUrl": "https://www.tiktok.com/@g22official/video/7274940190639000838",
+      "externalUrl": "https://www.tiktok.com/@g22official/video/7274940190639000838",
       "aspectRatio": "9/16"
     },
     {

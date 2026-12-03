@@ -61,7 +61,8 @@
 #viewer-media{flex:1;min-width:0}
 .viewer-photo img{width:100%;max-height:62dvh;object-fit:contain}
 .viewer-video .video-shell{aspect-ratio:16/9;border-radius:8px}
-.viewer-video .video-shell-portrait{aspect-ratio:9/16;width:min(100%,34.875dvh);margin-inline:auto}
+.viewer-video .video-shell-social{width:min(100%,110.22dvh);margin-inline:auto}
+.viewer-video .video-shell-portrait{aspect-ratio:9/16;width:min(100%,34.875dvh)}
 .viewer-video video{display:block;width:100%;max-height:62dvh}
 .viewer-coming-soon,.viewer-external{padding:80px 12px;background:var(--surface);border-radius:10px;text-align:center}
 .viewer-details{display:flex;justify-content:space-between;gap:24px;margin:18px 56px 0}
