@@ -14,192 +14,219 @@ window.PORTFOLIO = {
   // Videos without a poster use a seeded placeholder photo.
   videos: [
     {
-      "title": "Your project title",
-      "youtubeUrl": "https://www.youtube.com/watch?v=J1yPfOJxFw0",
-      "role": "Video editing · Color grading",
-      "description": "A brief project description.",
-      "poster": "assets/architecture.jpg"
+      "title": "Trip ni Jing sa Bukidnon: Honey Gathering",
+      "category": "Feature",
+      "youtubeUrl": "https://youtu.be/h_1UZ9v9xrI",
+      "poster": "assets/TFC BUKIDNON.jpg"
     },
     {
-      "title": "Unlisted",
-      "youtubeUrl": "https://www.youtube.com/watch?v=9lT-qjTQtmc",
-      "role": "Video editing · Color grading",
-      "description": "A brief project description.",
-      "poster": "assets/forest.jpg"
+      "title": "Pamilya Talk with Jing Castañeda: Pagpasa ng Pag-asa",
+      "category": "Feature",
+      "youtubeUrl": "https://youtu.be/1LsoiKzjMmU",
+      "poster": "assets/TFC TWINKLE.jpg"
     },
     {
-      "title": "TFC Bukidnon",
-      "category": "KCVI",
-      "youtubeUrl": "https://youtu.be/h_1UZ9v9xrI"
+      "title": "Behind the Power: The Untold Life Story and Legacy of Jose de Venecia Jr.",
+      "category": "Documentary",
+      "youtubeUrl": "https://www.youtube.com/watch?v=OygqMkql3dM",
+      "poster": "assets/JDV.jpg"
     },
     {
-      "title": "TFC Twinkle",
-      "category": "KCVI",
-      "youtubeUrl": "https://youtu.be/1LsoiKzjMmU"
-    },
-    {
-      "title": "JDV",
-      "category": "KCVI",
-      "youtubeUrl": "https://www.youtube.com/watch?v=OygqMkql3dM"
-    },
-    {
-      "title": "KUNG IKAW ANG TATANUNGIN",
-      "category": "KCVI",
+      "title": "Kung Ikaw ang Tatanungin?",
+      "category": "Reels",
       "externalUrl": "https://www.facebook.com/share/r/1AFwKD4jrd/",
       "videoPostUrl": "https://www.facebook.com/reel/848038674440486/",
-      "aspectRatio": "9/16"
+      "aspectRatio": "9/16",
+      "poster": "assets/KUNG IKAW ANG TATANUNGIN.jpg"
     },
     {
-      "title": "PBBM DSWD",
-      "category": "KCVI",
-      "youtubeUrl": "https://youtu.be/nL-ijfQm5js"
+      "title": "On the Ground: No Filipino Family Should Go Hungry",
+      "category": "Government",
+      "youtubeUrl": "https://youtu.be/nL-ijfQm5js",
+      "poster": "assets/PBBM DSWD.jpg"
     },
     {
-      "title": "PBBM OWWA-DMW",
-      "category": "KCVI",
-      "youtubeUrl": "https://youtu.be/9fUwSyBnY7M"
+      "title": "On The Ground : OFW Reintegration",
+      "category": "Government",
+      "youtubeUrl": "https://youtu.be/9fUwSyBnY7M",
+      "poster": "assets/PBBM DMW OWWA.jpg"
     },
     {
-      "title": "PBBM DHSUD",
-      "category": "KCVI",
-      "youtubeUrl": "https://youtu.be/Y5XbV6zTxSg"
+      "title": "On the Ground : Making home ownership possible for Filipino families",
+      "category": "Government",
+      "youtubeUrl": "https://youtu.be/Y5XbV6zTxSg",
+      "poster": "assets/PBBM DHSUD.jpg"
     },
     {
-      "title": "PBBM DPWH",
-      "category": "KCVI",
-      "youtubeUrl": "https://youtu.be/f5a8ggO9Ucc"
+      "title": "On the Ground: The Road to Faster Travel and Better Services",
+      "category": "Government",
+      "youtubeUrl": "https://youtu.be/f5a8ggO9Ucc",
+      "poster": "assets/PBBM DPWH.jpg"
     },
     {
-      "title": "PBBM PHILHEALTH",
-      "category": "KCVI",
-      "youtubeUrl": "https://youtu.be/oNuhBQGr85o"
+      "title": "On the Ground: Healthcare Within Reach for Every Filipino Family",
+      "category": "Government",
+      "youtubeUrl": "https://youtu.be/oNuhBQGr85o",
+      "poster": "assets/PBBM PHILHEALTH.jpg"
     },
     {
-      "title": "PBBM DEPED-DICT",
-      "category": "KCVI",
-      "youtubeUrl": "https://youtu.be/CvYFRy3R1qw"
+      "title": "On the Ground: Bringing Stronger Internet to Schools Across the Philippines",
+      "category": "Government",
+      "youtubeUrl": "https://youtu.be/CvYFRy3R1qw",
+      "poster": "assets/PBBM DEPED.jpg"
     },
     {
-      "title": "EJ Obiena 1",
-      "category": "ABS-CBN",
+      "title": "EJ Obiena",
+      "category": "Reels",
       "externalUrl": "https://www.facebook.com/share/v/1FozvPfmX5/",
-      "videoPostUrl": "https://www.facebook.com/patrolngpilipino/videos/861973589212028/"
+      "videoPostUrl": "https://www.facebook.com/patrolngpilipino/videos/861973589212028/",
+      "aspectRatio": "9/16",
+      "poster": "assets/EJ.jpg"
     },
     {
-      "title": "Carlos Yulo 1",
-      "category": "ABS-CBN",
+      "title": "Carlos Yulo",
+      "category": "Reels",
       "externalUrl": "https://www.facebook.com/share/v/1buEfiGJdg/",
-      "videoPostUrl": "https://www.facebook.com/abscbnNEWS/videos/533483816002737/"
+      "videoPostUrl": "https://www.facebook.com/abscbnNEWS/videos/533483816002737/",
+      "aspectRatio": "9/16",
+      "poster": "assets/YULO.jpg"
     },
     {
-      "title": "EDSA",
-      "category": "ABS-CBN",
+      "title": "Kalye: EDSA",
+      "category": "Reels",
       "externalUrl": "https://www.facebook.com/share/v/1ENQdZHCdv/",
       "videoPostUrl": "https://www.facebook.com/patrolngpilipino/videos/1163721432128183/",
-      "aspectRatio": "9/16"
+      "aspectRatio": "9/16",
+      "poster": "assets/PNP EDSA.jpg"
     },
     {
-      "title": "Cinema",
-      "category": "ABS-CBN",
+      "title": "Sine o Stream?",
+      "category": "Reels",
       "externalUrl": "https://www.facebook.com/share/r/1FFnbrz5dJ/",
       "videoPostUrl": "https://www.facebook.com/reel/1181638877185726/",
-      "aspectRatio": "9/16"
+      "aspectRatio": "9/16",
+      "poster": "assets/CINEMA.jpg"
     },
     {
-      "title": "KZ",
-      "category": "CORNERSTONE",
+      "title": "KZ Tandingan",
+      "category": "Reels",
       "externalUrl": "https://www.facebook.com/share/r/1EvPjcCAL3/",
       "videoPostUrl": "https://www.facebook.com/reel/198368619743098/",
-      "aspectRatio": "9/16"
+      "aspectRatio": "9/16",
+      "poster": "assets/KZ.jpg"
     },
     {
       "title": "TJ Monterde",
-      "category": "CORNERSTONE",
+      "category": "Reels",
       "externalUrl": "https://www.facebook.com/share/r/1AQMbKwTnc/?mibextid=wwXIfr",
       "videoPostUrl": "https://www.facebook.com/reel/682999410390404/",
-      "aspectRatio": "9/16"
+      "aspectRatio": "9/16",
+      "poster": "assets/TJ.jpg"
     },
     {
       "title": "Zephanie",
-      "category": "CORNERSTONE",
-      "youtubeUrl": "https://youtu.be/6p8P9txK9Z8"
+      "category": "Cover",
+      "youtubeUrl": "https://youtu.be/6p8P9txK9Z8",
+      "poster": "assets/ZEPHANIE.jpg"
     },
     {
       "title": "G22",
-      "category": "CORNERSTONE",
+      "category": "Reels",
       "externalUrl": "https://www.tiktok.com/@g22official/video/7274940190639000838",
-      "aspectRatio": "9/16"
+      "aspectRatio": "9/16",
+      "poster": "assets/G22.jpg"
     },
     {
       "title": "Daisies for Sale",
-      "category": "FILM",
-      "youtubeUrl": "https://youtu.be/C_Vc21pePb0"
+      "category": "Film",
+      "youtubeUrl": "https://youtu.be/C_Vc21pePb0",
+      "poster": "assets/DAISIES FOR SALE.jpg"
     },
     {
       "title": "10-20s",
-      "category": "FILM",
-      "youtubeUrl": "https://youtu.be/5Jbon_fiy5w"
+      "category": "Film",
+      "youtubeUrl": "https://youtu.be/5Jbon_fiy5w",
+      "poster": "assets/1020.jpg"
     },
     {
       "title": "Manifesting My Demons",
-      "category": "FILM",
-      "youtubeUrl": "https://youtu.be/joXyGGoxkw0"
+      "category": "Film",
+      "youtubeUrl": "https://youtu.be/joXyGGoxkw0",
+      "poster": "assets/MMD.jpg"
     },
     {
       "title": "Navotas City",
-      "category": "PERSONAL VIDEOS",
-      "youtubeUrl": "https://youtu.be/tBEU9MGRgX4"
+      "category": "Reels",
+      "externalUrl": "https://www.facebook.com/share/v/1DtDdrY2bv/",
+      "videoPostUrl": "https://www.facebook.com/reel/679103921799269",
+      "poster": "assets/NAVOTAS.jpg"
     },
     {
       "title": "Mindoro",
-      "category": "PERSONAL VIDEOS",
-      "youtubeUrl": "https://youtu.be/gY1ZS4COQlg"
+      "category": "Reels",
+      "externalUrl": "https://www.facebook.com/share/v/1QnJTijvpH/",
+      "videoPostUrl": "https://www.facebook.com/reel/2833131490366901",
+      "poster": "assets/MINDORO.jpg"
     },
     {
-      "title": "Nueva Ecija",
-      "category": "PERSONAL VIDEOS",
-      "youtubeUrl": "https://youtu.be/q-oFRD2uSss"
+      "title": "Champaigne Supernova",
+      "category": "Reels",
+      "externalUrl": "https://www.facebook.com/share/v/19LYTSokS7/",
+      "videoPostUrl": "https://www.facebook.com/reel/1755684092186912",
+      "poster": "assets/SUPERNOVA.jpg"
     },
     {
       "title": "Video and Audio",
-      "category": "PERSONAL VIDEOS",
-      "youtubeUrl": "https://youtube.com/shorts/zxqdHp7Qqlg",
-      "aspectRatio": "9/16"
+      "category": "Reels",
+      "externalUrl": "https://www.facebook.com/share/r/1JtZyDa5bU/",
+      "videoPostUrl": "https://www.facebook.com/reel/1805091053321686",
+      "aspectRatio": "9/16",
+      "poster": "assets/VIDEO AUDIO.jpg"
     },
     {
       "title": "Ale",
-      "category": "PERSONAL VIDEOS",
-      "youtubeUrl": "https://youtu.be/VSoR7WP2Zf4"
+      "category": "Reels",
+      "externalUrl": "https://www.facebook.com/share/v/1DdyxXJx1Z/",
+      "videoPostUrl": "https://www.facebook.com/reel/26469807639287103",
+      "poster": "assets/ALE.jpg"
     },
     {
-      "title": "MoJo",
-      "category": "PERSONAL VIDEOS",
-      "youtubeUrl": "https://youtu.be/8apdLidPoyA"
+      "title": "Modern o Traditional Jeepney?",
+      "category": "Reels",
+      "externalUrl": "https://www.facebook.com/share/v/1cuZbbhhbj/",
+      "videoPostUrl": "https://www.facebook.com/reel/902809234710366",
+      "aspectRatio": "9/16",
+      "poster": "assets/MOJO.jpg"
     },
     {
-      "title": "Locally",
-      "category": "PERSONAL VIDEOS",
-      "youtubeUrl": "https://youtu.be/H10tjTAqDAI"
+      "title": "Locally Ad",
+      "category": "Advertisement",
+      "youtubeUrl": "https://youtu.be/H10tjTAqDAI",
+      "poster": "assets/LOCALLY.jpg"
     },
     {
-      "title": "Uncut EP1",
-      "category": "PERSONAL VIDEOS",
-      "youtubeUrl": "https://youtu.be/vAIrXY3Kwf8"
+      "title": "UNCUT: Ang Kuwento ng Isang Saleslady",
+      "category": "Documentary",
+      "youtubeUrl": "https://youtu.be/vAIrXY3Kwf8",
+      "poster": "assets/UNCUT EP1.jpg"
     },
     {
-      "title": "Uncut EP3",
-      "category": "PERSONAL VIDEOS",
-      "youtubeUrl": "https://youtu.be/LHocstM-Fjs"
+      "title": "UNCUT: Babae at Baril",
+      "category": "Short Form",
+      "youtubeUrl": "https://youtu.be/LHocstM-Fjs",
+      "poster": "assets/UNCUT EP3.jpg"
     },
     {
-      "title": "Uncut EP5",
-      "category": "PERSONAL VIDEOS",
-      "youtubeUrl": "https://youtu.be/pF8p0UaeSi0"
+      "title": "UNCUT: Inapo mula sa Timog",
+      "category": "Documentary",
+      "youtubeUrl": "https://youtu.be/pF8p0UaeSi0",
+      "poster": "assets/UNCUT EP5.jpg"
     },
     {
       "title": "Kaawaan ng Diyos",
-      "category": "PERSONAL VIDEOS",
-      "youtubeUrl": "https://youtu.be/G3GYR_VqtCc"
+      "category": "Documentary",
+      "youtubeUrl": "https://youtu.be/G3GYR_VqtCc",
+      "poster": "assets/KAAWAAN NG DIYOS.jpg"
     }
   ],
   // Add your PDF to assets/ and set this to e.g. 'assets/resume.pdf'.
@@ -210,130 +237,144 @@ window.PORTFOLIO = {
   // Categories and filter buttons are generated from this list.
   photos: [
     {
-      "src": "assets/portrait-1.jpg",
-      "title": "In the afternoon light",
-      "category": "Portraits",
+      "src": "assets/IMG-0316.jpg",
+      "title": "Paulo Avelino",
+      "category": "Portrait",
       "alt": "Sample portrait in natural light",
       "sample": true
     },
     {
-      "src": "assets/coast.jpg",
-      "title": "Along the coast",
-      "category": "Places",
+      "src": "assets/Caloy.jpg",
+      "title": "Carlos Yulo",
+      "category": "Portrait",
       "alt": "Sample coastal landscape",
       "sample": true
     },
     {
-      "src": "assets/architecture.jpg",
-      "title": "Lines & light",
-      "category": "Places",
+      "src": "assets/DSC00648.JPG",
+      "title": "Closer",
+      "category": "Portrait",
       "alt": "Sample architectural study",
       "sample": true
     },
     {
-      "src": "assets/street-1.jpg",
-      "title": "City in motion",
-      "category": "Street",
+      "src": "assets/Zeph.png",
+      "title": "Zephanie",
+      "category": "Portrait",
       "alt": "Sample photograph of a city street",
       "sample": true
     },
     {
-      "src": "assets/mountains.jpg",
-      "title": "Quiet horizons",
-      "category": "Places",
+      "src": "assets/IMG_9765.JPG",
+      "title": "Navotas' Sunset",
+      "category": "Landscape",
       "alt": "Sample mountain landscape",
       "sample": true
     },
     {
-      "src": "assets/portrait-2.jpg",
-      "title": "A moment between",
-      "category": "Portraits",
+      "src": "assets/5.jpg",
+      "title": "Manila",
+      "category": "Portrait",
       "alt": "Sample outdoor portrait",
       "sample": true
     },
     {
-      "src": "assets/forest.jpg",
-      "title": "Into the green",
-      "category": "Places",
+      "src": "assets/moon.PNG",
+      "title": "Luna",
+      "category": "Astrophotography",
       "alt": "Sample forest landscape",
       "sample": true
     },
     {
-      "src": "assets/street-2.jpg",
-      "title": "Everyday rhythms",
-      "category": "Street",
+      "src": "assets/IMG_5764.JPG",
+      "title": "Pangisdaan Festival",
+      "category": "Photojournalism",
       "alt": "Sample urban street scene",
       "sample": true
     },
     {
-      "src": "assets/portrait-3.jpg",
-      "title": "Still presence",
-      "category": "Portraits",
+      "src": "assets/yeng.png",
+      "title": "Yeng Constantino",
+      "category": "Portrait",
       "alt": "Sample portrait study",
       "sample": true
     },
     {
-      "src": "assets/ocean.jpg",
-      "title": "Open water",
-      "category": "Places",
+      "src": "assets/IMG_6711-2.JPG",
+      "title": "Mt. Samat",
+      "category": "Landscape",
       "alt": "Sample ocean scene",
       "sample": true
     },
     {
-      "title": "Photo 11",
-      "src": "",
-      "category": "Photography",
-      "placeholder": true,
-      "aspectRatio": "9/16"
+      "src": "assets/IMG_9655.JPG",
+      "title": "Minsan lang maging bata",
+      "category": "Photojournalism",
+      "alt": "Sample ocean scene",
+      "sample": true
     },
     {
-      "title": "Photo 12",
-      "src": "",
-      "category": "Photography",
-      "placeholder": true,
-      "aspectRatio": "4/3"
+      "src": "assets/try sequatory-2.jpg",
+      "title": "C/2025 A6 (Lemmon)",
+      "category": "Astrophotography",
+      "alt": "Sample forest landscape",
+      "sample": true
     },
     {
-      "title": "Photo 13",
-      "src": "",
-      "category": "Photography",
-      "placeholder": true,
-      "aspectRatio": "3/4"
+      "src": "assets/IMG_9668.JPG",
+      "title": "Deep Dive",
+      "category": "Photojournalism",
+      "alt": "Sample ocean scene",
+      "sample": true
     },
     {
-      "title": "Photo 14",
-      "src": "",
-      "category": "Photography",
-      "placeholder": true,
-      "aspectRatio": "16/10"
+      "src": "assets/A BIZARRE SETTING FOR AN OLD-TRADITION.jpg",
+      "title": "Hindi na si Hesus ang may pasan ng Krus",
+      "category": "Photojournalism",
+      "alt": "Sample ocean scene",
+      "sample": true
     },
     {
-      "title": "Photo 15",
-      "src": "",
-      "category": "Photography",
-      "placeholder": true,
-      "aspectRatio": "4/5"
+      "src": "assets/IMG_4670.jpg",
+      "title": "Senador Ba'To?",
+      "category": "Photojournalism",
+      "alt": "Sample ocean scene",
+      "sample": true
     },
     {
-      "title": "Photo 16",
-      "src": "",
-      "category": "Photography",
-      "placeholder": true,
-      "aspectRatio": "1/1"
+      "src": "assets/IMG_6734.jpg",
+      "title": "Blood Moon",
+      "category": "Astrophotography",
+      "alt": "Sample forest landscape",
+      "sample": true
     },
     {
-      "title": "Photo 17",
-      "src": "",
-      "category": "Photography",
-      "placeholder": true,
-      "aspectRatio": "9/16"
+      "src": "assets/STUDENTS' VOICE.jpg",
+      "title": "Iskolar ng Bayan, ngayon ay lumalaban!",
+      "category": "Photojournalism",
+      "alt": "Sample ocean scene",
+      "sample": true
     },
     {
-      "title": "Photo 18",
-      "src": "",
-      "category": "Photography",
-      "placeholder": true,
-      "aspectRatio": "4/3"
+      "src": "assets/untitled-1-3.jpg",
+      "title": "Madugong Panata",
+      "category": "Photojournalism",
+      "alt": "Sample ocean scene",
+      "sample": true
+    },
+    {
+      "src": "assets/IMG_6286.JPG",
+      "title": "Angat Navotas!",
+      "category": "Photojournalism",
+      "alt": "Sample ocean scene",
+      "sample": true
+    },
+    {
+      "src": "assets/Raymharc R. Samonte_Maagang Pagharap sa Realidad.jpg",
+      "title": "Maagang Pagharap sa Realidad",
+      "category": "Photojournalism",
+      "alt": "Sample ocean scene",
+      "sample": true
     }
   ],
   // Preserved additional photos; move entries into photos to show them again.
