@@ -157,22 +157,19 @@ window.PORTFOLIO = {
     {
       "title": "Navotas City",
       "category": "Reels",
-      "externalUrl": "https://www.facebook.com/share/v/1DtDdrY2bv/",
-      "videoPostUrl": "https://www.facebook.com/reel/679103921799269",
+      "youtubeUrl": "https://youtu.be/tBEU9MGRgX4",
       "poster": "assets/NAVOTAS.jpg"
     },
     {
       "title": "Mindoro",
       "category": "Reels",
-      "externalUrl": "https://www.facebook.com/share/v/1QnJTijvpH/",
-      "videoPostUrl": "https://www.facebook.com/reel/2833131490366901",
+      "youtubeUrl": "https://youtu.be/gY1ZS4COQlg",
       "poster": "assets/MINDORO.jpg"
     },
     {
       "title": "Champaigne Supernova",
       "category": "Reels",
-      "externalUrl": "https://www.facebook.com/share/v/19LYTSokS7/",
-      "videoPostUrl": "https://www.facebook.com/reel/1755684092186912",
+      "youtubeUrl": "https://youtu.be/q-oFRD2uSss",
       "poster": "assets/SUPERNOVA.jpg"
     },
     {
@@ -186,8 +183,7 @@ window.PORTFOLIO = {
     {
       "title": "Ale",
       "category": "Reels",
-      "externalUrl": "https://www.facebook.com/share/v/1DdyxXJx1Z/",
-      "videoPostUrl": "https://www.facebook.com/reel/26469807639287103",
+      "youtubeUrl": "https://youtu.be/VSoR7WP2Zf4",
       "poster": "assets/ALE.jpg"
     },
     {
@@ -199,7 +195,7 @@ window.PORTFOLIO = {
       "poster": "assets/MOJO.jpg"
     },
     {
-      "title": "Locally Ad",
+      "title": "Locally",
       "category": "Advertisement",
       "youtubeUrl": "https://youtu.be/H10tjTAqDAI",
       "poster": "assets/LOCALLY.jpg"
