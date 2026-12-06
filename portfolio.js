@@ -156,19 +156,19 @@ window.PORTFOLIO = {
     },
     {
       "title": "Navotas City",
-      "category": "Reels",
+      "category": "Shorts",
       "youtubeUrl": "https://youtu.be/tBEU9MGRgX4",
       "poster": "assets/NAVOTAS.jpg"
     },
     {
       "title": "Mindoro",
-      "category": "Reels",
+      "category": "Shorts",
       "youtubeUrl": "https://youtu.be/gY1ZS4COQlg",
       "poster": "assets/MINDORO.jpg"
     },
     {
       "title": "Champaigne Supernova",
-      "category": "Reels",
+      "category": "Shorts",
       "youtubeUrl": "https://youtu.be/q-oFRD2uSss",
       "poster": "assets/SUPERNOVA.jpg"
     },
@@ -182,7 +182,7 @@ window.PORTFOLIO = {
     },
     {
       "title": "Ale",
-      "category": "Reels",
+      "category": "Shorts",
       "youtubeUrl": "https://youtu.be/VSoR7WP2Zf4",
       "poster": "assets/ALE.jpg"
     },
@@ -208,7 +208,7 @@ window.PORTFOLIO = {
     },
     {
       "title": "UNCUT: Babae at Baril",
-      "category": "Short Form",
+      "category": "Shorts",
       "youtubeUrl": "https://youtu.be/LHocstM-Fjs",
       "poster": "assets/UNCUT EP3.jpg"
     },
