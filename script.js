@@ -10,7 +10,7 @@
     themeButton.classList.toggle('is-dark', dark);
     themeButton.setAttribute('aria-label', `Switch to ${dark ? 'light' : 'dark'} mode`);
     themeButton.title = `Switch to ${dark ? 'light' : 'dark'} mode (right-click to follow device)`;
-    $('meta[name="theme-color"]').content = dark ? '#211a1e' : '#f4eee5';
+    $('meta[name="theme-color"]').content = dark ? '#0d1728' : '#eff5fc';
   }
   themeButton.addEventListener('click', () => {
     const next = currentTheme() === 'dark' ? 'light' : 'dark';
@@ -113,20 +113,6 @@
     shell.replaceChildren(frame);
     frame.focus();
   }
-  const videoId = youtubeId(config.youtubeUrl);
-  const playButton = $('#play-showreel');
-  if (videoId) {
-    $('#showreel-note').hidden = true;
-    $('#video-helper').textContent = 'Play video · YouTube';
-    $('#showreel-note').after(youtubeLink(videoId));
-    playButton.addEventListener('click', () => {
-      loadYoutube($('#video-shell'), videoId, 'Portfolio showreel');
-    });
-  } else {
-    playButton.disabled = true;
-    playButton.setAttribute('aria-label', 'Showreel coming soon');
-  }
-
   window.mountWorkGallery({ config, safeUrl, youtubeId, loadYoutube, youtubeLink });
   // Reserve the actual bar height, including wrapped mobile buttons and text zoom.
   const contactBar = $('#contact');

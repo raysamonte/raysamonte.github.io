@@ -167,7 +167,7 @@ window.PORTFOLIO = {
       "poster": "assets/MINDORO.jpg"
     },
     {
-      "title": "Champaigne Supernova",
+      "title": "Champagne Supernova",
       "category": "Shorts",
       "youtubeUrl": "https://youtu.be/q-oFRD2uSss",
       "poster": "assets/SUPERNOVA.jpg"
@@ -193,6 +193,12 @@ window.PORTFOLIO = {
       "videoPostUrl": "https://www.facebook.com/reel/902809234710366",
       "aspectRatio": "9/16",
       "poster": "assets/MOJO.jpg"
+    },
+    {
+      "title": "Daisies For Sale: Trailer",
+      "category": "Shorts",
+      "youtubeUrl": "https://youtu.be/uUT_DnF8-R4",
+      "poster": "assets/Trailer.jpg"
     },
     {
       "title": "Locally",
@@ -235,142 +241,107 @@ window.PORTFOLIO = {
     {
       "src": "assets/IMG-0316.jpg",
       "title": "Paulo Avelino",
-      "category": "Portrait",
-      "alt": "Sample portrait in natural light",
-      "sample": true
+      "category": "Portrait"
     },
     {
       "src": "assets/Caloy.jpg",
       "title": "Carlos Yulo",
-      "category": "Portrait",
-      "alt": "Sample coastal landscape",
-      "sample": true
+      "category": "Portrait"
     },
     {
       "src": "assets/DSC00648.JPG",
       "title": "Closer",
-      "category": "Portrait",
-      "alt": "Sample architectural study",
-      "sample": true
+      "category": "Portrait"
     },
     {
       "src": "assets/Zeph.png",
       "title": "Zephanie",
-      "category": "Portrait",
-      "alt": "Sample photograph of a city street",
-      "sample": true
+      "category": "Portrait"
     },
     {
       "src": "assets/IMG_9765.JPG",
       "title": "Navotas' Sunset",
-      "category": "Landscape",
-      "alt": "Sample mountain landscape",
-      "sample": true
+      "category": "Landscape"
     },
     {
       "src": "assets/5.jpg",
       "title": "Manila",
-      "category": "Portrait",
-      "alt": "Sample outdoor portrait",
-      "sample": true
+      "category": "Portrait"
     },
     {
       "src": "assets/moon.PNG",
       "title": "Luna",
-      "category": "Astrophotography",
-      "alt": "Sample forest landscape",
-      "sample": true
+      "category": "Astrophotography"
     },
     {
       "src": "assets/IMG_5764.JPG",
       "title": "Pangisdaan Festival",
-      "category": "Photojournalism",
-      "alt": "Sample urban street scene",
-      "sample": true
+      "category": "Photojournalism"
     },
     {
       "src": "assets/yeng.png",
       "title": "Yeng Constantino",
-      "category": "Portrait",
-      "alt": "Sample portrait study",
-      "sample": true
+      "category": "Portrait"
+    },
+    {
+      "src": "assets/NPCE.JPG",
+      "title": "Kababaihan, Abilidad ang Puhunan",
+      "category": "Photojournalism"
     },
     {
       "src": "assets/IMG_6711-2.JPG",
       "title": "Mt. Samat",
-      "category": "Landscape",
-      "alt": "Sample ocean scene",
-      "sample": true
+      "category": "Landscape"
     },
     {
       "src": "assets/IMG_9655.JPG",
       "title": "Minsan lang maging bata",
-      "category": "Photojournalism",
-      "alt": "Sample ocean scene",
-      "sample": true
+      "category": "Photojournalism"
     },
     {
       "src": "assets/try sequatory-2.jpg",
       "title": "C/2025 A6 (Lemmon)",
-      "category": "Astrophotography",
-      "alt": "Sample forest landscape",
-      "sample": true
+      "category": "Astrophotography"
     },
     {
       "src": "assets/IMG_9668.JPG",
       "title": "Deep Dive",
-      "category": "Photojournalism",
-      "alt": "Sample ocean scene",
-      "sample": true
+      "category": "Photojournalism"
     },
     {
       "src": "assets/A BIZARRE SETTING FOR AN OLD-TRADITION.jpg",
       "title": "Hindi na si Hesus ang may pasan ng Krus",
-      "category": "Photojournalism",
-      "alt": "Sample ocean scene",
-      "sample": true
+      "category": "Photojournalism"
     },
     {
       "src": "assets/IMG_4670.jpg",
       "title": "Senador Ba'To?",
-      "category": "Photojournalism",
-      "alt": "Sample ocean scene",
-      "sample": true
+      "category": "Photojournalism"
     },
     {
       "src": "assets/IMG_6734.jpg",
       "title": "Blood Moon",
-      "category": "Astrophotography",
-      "alt": "Sample forest landscape",
-      "sample": true
+      "category": "Astrophotography"
     },
     {
       "src": "assets/STUDENTS' VOICE.jpg",
       "title": "Iskolar ng Bayan, ngayon ay lumalaban!",
-      "category": "Photojournalism",
-      "alt": "Sample ocean scene",
-      "sample": true
+      "category": "Photojournalism"
     },
     {
       "src": "assets/untitled-1-3.jpg",
       "title": "Madugong Panata",
-      "category": "Photojournalism",
-      "alt": "Sample ocean scene",
-      "sample": true
+      "category": "Photojournalism"
     },
     {
       "src": "assets/IMG_6286.JPG",
       "title": "Angat Navotas!",
-      "category": "Photojournalism",
-      "alt": "Sample ocean scene",
-      "sample": true
+      "category": "Photojournalism"
     },
     {
       "src": "assets/Raymharc R. Samonte_Maagang Pagharap sa Realidad.jpg",
       "title": "Maagang Pagharap sa Realidad",
-      "category": "Photojournalism",
-      "alt": "Sample ocean scene",
-      "sample": true
+      "category": "Photojournalism"
     }
   ],
   // Preserved additional photos; move entries into photos to show them again.

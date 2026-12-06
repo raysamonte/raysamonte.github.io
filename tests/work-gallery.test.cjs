@@ -138,16 +138,17 @@ test('page loads gallery before controller and all local references exist', () =
 test('approved page order, persistent resume control, and requested content volume', () => {
   const root = path.join(__dirname, '..');
   const html = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
-  assert.ok(html.indexOf('id="about"') < html.indexOf('id="showreel"'));
-  assert.ok(html.indexOf('id="showreel"') < html.indexOf('id="work"'));
+  assert.ok(html.indexOf('id="about"') < html.indexOf('id="work"'));
+  assert.ok(!html.includes('id="showreel"'));
+  assert.ok(!html.includes('Featured Showreel'));
   assert.ok(html.indexOf('class="hero"') < html.indexOf('id="about"'));
   const hero = html.slice(html.indexOf('<section class="hero"'), html.indexOf('</section>'));
-  assert.match(hero, /Watch showreel/);
+  assert.match(hero, /href="#work">View selected work/);
   assert.ok(!hero.includes('Download résumé'));
   assert.ok(!html.includes('A glimpse into my work'));
   const nav = html.match(/<nav\b[^>]*>([\s\S]*?)<\/nav>/)[1];
   assert.deepEqual([...nav.matchAll(/href="#([^"]+)"/g)].map(match => match[1]), ['about', 'work']);
-  const about = html.slice(html.indexOf('id="about"'), html.indexOf('id="showreel"'));
+  const about = html.slice(html.indexOf('id="about"'), html.indexOf('id="work"'));
   assert.match(about, /class="about-portrait"/);
   assert.match(about, /id="about-heading">About Me/);
   assert.match(about, /Raymharc Samonte is a videographer/);

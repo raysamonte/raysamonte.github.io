@@ -1,6 +1,6 @@
 # Static multimedia portfolio
 
-Cream and burgundy portfolio with responsive layouts, device-aware light/dark themes, a YouTube showreel and a Pinterest-inspired mixed-media masonry collection. Plain HTML, CSS and JavaScript: no framework, build, dependencies, database or application server.
+Blue portfolio with responsive layouts, device-aware light/dark themes, a YouTube showreel and a Pinterest-inspired mixed-media masonry collection. Plain HTML, CSS and JavaScript: no framework, build, dependencies, database or application server.
 
 ## Preview
 
@@ -8,7 +8,7 @@ The main menu is **About → Work**; contact and résumé actions remain in the 
 
 The user's updated biography in `index.html` is preserved. The current About Me portrait is a labeled sample: replace `assets/portrait-2.jpg` in the `.about-portrait` image with your own photo and update the alt text and caption.
 
-The revised page follows **Hero Banner → About Me → Featured Showreel → Selected Work**. The hero has one Watch showreel button. A fixed bottom contact bar includes the configured email action and résumé download. The page reserves the bar's actual height so it does not cover the last works or footer. The showreel caption has been removed.
+The revised page follows **Hero Banner → About Me → Selected Work**. The hero has one View selected work button linking directly to #work. Featured Showreel has been removed. A fixed bottom contact bar includes the configured email action and résumé download. The page reserves the bar's actual height so it does not cover the last works or footer. The showreel caption has been removed.
 
 The collection contains **34 videos and 18 photo slots (52 total)**. The videos include 26 YouTube entries, seven Facebook entries and one TikTok entry. Ten photos contain sample images and eight photo slots are marked coming soon. The featured showreel is separate from the collection's counts.
 
@@ -73,3 +73,7 @@ The first visit follows device preference. The navigation theme button switches 
 4. GitHub will provide the portfolio URL after deployment. Relative asset links work for both project sites and a `username.github.io` repository.
 
 YouTube, Facebook and TikTok embeds load on demand. Their direct watch links open in new tabs. Gallery photographs are local files. System fonts avoid external font requests.
+
+## Blue palette revision
+
+Light mode uses ice-blue surfaces and navy text; dark mode uses midnight-navy surfaces and ice-white text. Both use blue action buttons. Device preferences and the manual theme toggle still work. Current portfolio entries and supplied media are preserved; filter counts are generated from those entries rather than the earlier mockup counts. The legacy top-level youtubeUrl is retained in the data but no longer renders a separate showreel.
