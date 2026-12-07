@@ -24,6 +24,8 @@ Open http://localhost:4173. Press Ctrl+C to stop the preview. This server is a d
 
 ## Add your content
 
+Each video's expanded viewer includes a small role line immediately below its title. Enter `role: 'Videographer'`, `role: 'Video Editor'` or `role: 'Videographer · Video Editor'` in that video's entry in `portfolio.js`. Empty roles show “Role to be added” until you provide the actual credit. No badges or extra description are required.
+
 Edit `portfolio.js`:
 
 - `name`: your professional display name.

@@ -254,6 +254,28 @@ test('gallery uses responsive thumbnails and loads larger media only when opened
   assert.equal(get('#viewer-media').children[0].src, 'viewer.webp');
 });
 
+test('each video shows a small role line without assigning unconfirmed credits', () => {
+  const { get } = setup({ photos: [{ src: 'photo.jpg', title: 'Photo' }], videos: [
+    { title: 'Video A', youtubeUrl: 'valid', role: 'Videographer · Video Editor' },
+    { title: 'Video B', role: '   ', externalUrl: 'https://www.facebook.com/reel/848038674440486/' }
+  ] });
+  get('.media-filters').children[1].click();
+  get('#work-gallery').children[0].children[0].click();
+  assert.equal(get('#viewer-role').textContent, 'Videographer · Video Editor');
+  assert.equal(get('#viewer-role').hidden, false);
+  get('#next-work').click();
+  assert.equal(get('#viewer-role').textContent, 'Role to be added');
+  assert.equal(get('#viewer-role').hidden, false);
+  get('#close-viewer').click();
+  get('.media-filters').children[2].click();
+  get('#work-gallery').children[0].children[0].click();
+  assert.equal(get('#viewer-role').hidden, true);
+  assert.equal(get('#viewer-role').textContent, '');
+  const context = { window: {} };
+  vm.runInNewContext(fs.readFileSync(path.join(__dirname, '../portfolio.js'), 'utf8'), context);
+  assert.ok(context.window.PORTFOLIO.videos.every(video => typeof video.role === 'string'));
+});
+
 test('optimized manifest and hero have complete local assets and correct loading priority', () => {
   const root = path.join(__dirname, '..');
   const context = { window: {} };

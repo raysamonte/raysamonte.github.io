@@ -69,7 +69,7 @@
 .viewer-details h3{font-size:22px;margin:4px 0 8px;line-height:1.3}
 .viewer-details p{font-size:16px;line-height:1.65;margin:6px 0}
 .viewer-details .viewer-category{font-size:13px;color:var(--accent)}
-.viewer-details #viewer-role{font-size:14px;color:var(--muted)}
+.viewer-details #viewer-role{font-size:14px;line-height:1.5;color:var(--muted);margin:4px 0 0;font-weight:400}
 #viewer-link{flex-shrink:0}
 .icon-button:disabled{opacity:.4;cursor:default}
 .about-copy p{font-size:16px}

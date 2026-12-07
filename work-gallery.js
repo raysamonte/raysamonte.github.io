@@ -179,8 +179,9 @@ window.mountWorkGallery = ({ config, safeUrl, youtubeId, loadYoutube, youtubeLin
     media.className = item.type === 'video' ? 'viewer-video' : 'viewer-photo';
     $('#viewer-title').textContent = titleOf(item);
     $('#viewer-category').textContent = `${categoryOf(item)}${item.sample ? ' · Sample image' : ''}`;
-    $('#viewer-role').textContent = item.role || '';
-    $('#viewer-role').hidden = !item.role;
+    const role = typeof item.role === 'string' ? item.role.trim() : '';
+    $('#viewer-role').textContent = role || (item.type === 'video' ? 'Role to be added' : '');
+    $('#viewer-role').hidden = !role && item.type !== 'video';
     $('#viewer-description').textContent = item.description || '';
     $('#viewer-description').hidden = !item.description;
     $('#viewer-counter').textContent = `${selected + 1} / ${visible.length}`;
