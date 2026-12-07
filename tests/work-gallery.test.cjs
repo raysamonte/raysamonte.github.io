@@ -276,3 +276,41 @@ test('optimized manifest and hero have complete local assets and correct loading
   assert.match(hero, /srcset=/);
   assert.ok(!fs.readFileSync(path.join(root, 'styles.css'), 'utf8').includes("url('assets/hero-filmmaker.png')"));
 });
+
+test('contact spacing uses unscaled bar height once and updates after mobile resize', () => {
+  const nodes = {};
+  const get = selector => nodes[selector] ||= new Element();
+  const root = new Element();
+  const writes = [];
+  root.style.setProperty = (key, value) => writes.push([key, value]);
+  get('#contact').offsetHeight = 96;
+  get('#contact').getBoundingClientRect = () => ({ height: 650 });
+  let observeResize;
+  let viewportResize;
+  class ResizeObserver {
+    constructor(callback) { observeResize = callback; }
+    observe() {}
+  }
+  const context = {
+    window: { PORTFOLIO: {}, mountWorkGallery() {}, addEventListener() {}, ResizeObserver,
+      visualViewport: { addEventListener(event, callback) { viewportResize = callback; } } },
+    ResizeObserver,
+    document: { querySelector: get, querySelectorAll: () => [], createElement: tag => new Element(tag), documentElement: root },
+    matchMedia: () => ({ matches: false, addEventListener() {} }), URL, Date,
+    location: { href: 'https://raysamonte.github.io/', origin: 'https://raysamonte.github.io', protocol: 'https:' }
+  };
+  vm.runInNewContext(fs.readFileSync(path.join(__dirname, '../script.js'), 'utf8'), context);
+  assert.deepEqual(writes, [['--contact-bar-height', '96px']]);
+  observeResize();
+  assert.equal(writes.length, 1, 'unchanged measurements must not retrigger layout');
+  get('#contact').offsetHeight = 132;
+  viewportResize();
+  assert.deepEqual(writes.at(-1), ['--contact-bar-height', '132px']);
+  get('#contact').offsetHeight = 0;
+  observeResize();
+  assert.equal(writes.length, 2, 'ignore hidden or transient zero heights');
+  const css = fs.readFileSync(path.join(__dirname, '../styles.css'), 'utf8');
+  assert.match(css, /body\{padding-bottom:calc\(var\(--contact-bar-height\) \+ 8px\)\}/);
+  assert.ok(!/body\{[^}]*safe-area-inset-bottom/.test(css));
+  assert.match(css, /\.work-card,\.work-controls\{position:relative\}/);
+});

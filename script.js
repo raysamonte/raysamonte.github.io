@@ -114,12 +114,18 @@
     frame.focus();
   }
   window.mountWorkGallery({ config, safeUrl, youtubeId, loadYoutube, youtubeLink });
-  // Reserve the actual bar height, including wrapped mobile buttons and text zoom.
+  // offsetHeight measures layout pixels (not a scaled WebView viewport).
+  // The bar already includes safe-area padding; reserve it exactly once.
   const contactBar = $('#contact');
+  let reservedContactHeight = 0;
   const reserveContactSpace = () => {
-    document.documentElement.style.setProperty('--contact-bar-height', `${Math.ceil(contactBar.getBoundingClientRect().height)}px`);
+    const height = contactBar.offsetHeight;
+    if (!Number.isFinite(height) || height <= 0 || height === reservedContactHeight) return;
+    reservedContactHeight = height;
+    document.documentElement.style.setProperty('--contact-bar-height', `${height}px`);
   };
   reserveContactSpace();
   if ('ResizeObserver' in window) new ResizeObserver(reserveContactSpace).observe(contactBar);
   window.addEventListener('resize', reserveContactSpace);
+  window.visualViewport?.addEventListener('resize', reserveContactSpace);
 })();
