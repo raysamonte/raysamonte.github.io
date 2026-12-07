@@ -150,7 +150,7 @@ test('approved page order, persistent resume control, and requested content volu
   assert.deepEqual([...nav.matchAll(/href="#([^"]+)"/g)].map(match => match[1]), ['about', 'work']);
   const about = html.slice(html.indexOf('id="about"'), html.indexOf('id="work"'));
   assert.match(about, /class="about-portrait"/);
-  assert.match(about, /id="about-heading">About Me/);
+  assert.match(about, /id="about-heading">About(?: Me)?<\/h2>/);
   assert.match(about, /Raymharc Samonte is a videographer/);
   assert.match(about, /KaptureCast Ventures, Inc/);
   assert.ok(!about.includes('An aspiring multimedia practitioner with a passion'));
