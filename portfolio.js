@@ -87,7 +87,7 @@ window.PORTFOLIO = {
     },
     {
       "title": "EJ Obiena",
-      "role": "Producer • Video Editor",
+      "role": "Producer • Interviewer • Video Editor",
       "category": "Reels",
       "externalUrl": "https://www.facebook.com/share/v/1FozvPfmX5/",
       "videoPostUrl": "https://www.facebook.com/patrolngpilipino/videos/861973589212028/",
