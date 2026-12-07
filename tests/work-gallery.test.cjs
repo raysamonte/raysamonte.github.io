@@ -23,11 +23,11 @@ class Element {
   pause() { this.paused = true; }
   getBoundingClientRect() { return { height: 96 }; }
 }
-function setup(config) {
+function setup(config, imageAssets = {}) {
   const nodes = {};
   const get = selector => nodes[selector] ||= new Element();
   const calls = [];
-  const context = { window: {}, URL, document: { querySelector: get, createElement: tag => new Element(tag), body: new Element() } };
+  const context = { window: { PORTFOLIO_IMAGES: imageAssets }, URL, document: { querySelector: get, createElement: tag => new Element(tag), body: new Element() } };
   vm.createContext(context);
   vm.runInContext(fs.readFileSync(path.join(__dirname, '../work-gallery.js'), 'utf8'), context);
   context.window.mountWorkGallery({ config,
@@ -232,4 +232,47 @@ test('controller initializes gallery and resume when the optional resume note is
   assert.equal(mounted, true);
   assert.equal(get('#resume-link').href, 'https://raysamonte.github.io/assets/resume.pdf');
   assert.equal(get('#resume-link').attrs.download, '');
+});
+
+test('gallery uses responsive thumbnails and loads larger media only when opened', () => {
+  const asset = {
+    width: 4000, height: 3000,
+    variants: [{ src: 'small.webp', width: 360 }, { src: 'medium.webp', width: 640 }, { src: 'large.webp', width: 960 }],
+    viewer: { src: 'viewer.webp', width: 2400, height: 1800 }
+  };
+  const { get } = setup({ photos: [{ src: 'original.jpg', title: 'Test' }] }, { 'original.jpg': asset });
+  const card = get('#work-gallery').children[0].children[0];
+  const image = card.querySelectorAll('img')[0];
+  assert.equal(image.src, 'medium.webp');
+  assert.equal(image.loading, 'lazy');
+  assert.equal(image.decoding, 'async');
+  assert.equal(image.width, 4000);
+  assert.match(image.srcset, /small.webp 360w/);
+  assert.match(image.sizes, /max-width:500px/);
+  assert.equal(get('#viewer-media').children.length, 0);
+  card.click();
+  assert.equal(get('#viewer-media').children[0].src, 'viewer.webp');
+});
+
+test('optimized manifest and hero have complete local assets and correct loading priority', () => {
+  const root = path.join(__dirname, '..');
+  const context = { window: {} };
+  vm.runInNewContext(fs.readFileSync(path.join(root, 'image-manifest.js'), 'utf8'), context);
+  for (const [source, asset] of Object.entries(context.window.PORTFOLIO_IMAGES)) {
+    assert.ok(fs.existsSync(path.join(root, source)), source);
+    assert.ok(asset.width > 0 && asset.height > 0);
+    for (const variant of [...asset.variants, asset.viewer]) {
+      const data = fs.readFileSync(path.join(root, variant.src));
+      assert.equal(data.toString('ascii', 0, 4), 'RIFF');
+      assert.equal(data.toString('ascii', 8, 12), 'WEBP');
+      assert.equal(data.length, variant.bytes);
+    }
+  }
+  const html = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
+  assert.ok(html.indexOf('src="image-manifest.js"') < html.indexOf('src="work-gallery.js"'));
+  const hero = html.match(/<picture class="hero-picture">([\s\S]*?)<\/picture>/)[1];
+  assert.match(hero, /loading="eager"/);
+  assert.match(hero, /fetchpriority="high"/);
+  assert.match(hero, /srcset=/);
+  assert.ok(!fs.readFileSync(path.join(root, 'styles.css'), 'utf8').includes("url('assets/hero-filmmaker.png')"));
 });

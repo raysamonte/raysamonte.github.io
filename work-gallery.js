@@ -2,6 +2,8 @@
 // CSS columns preserve natural photo proportions without layout dependencies.
 window.mountWorkGallery = ({ config, safeUrl, youtubeId, loadYoutube, youtubeLink }) => {
   const $ = selector => document.querySelector(selector);
+  const imageAssets = window.PORTFOLIO_IMAGES || {};
+  const gallerySizes = '(max-width:350px) calc(100vw - 40px), (max-width:500px) calc((100vw - 52px) / 2), (max-width:760px) calc((100vw - 64px) / 3), (max-width:1100px) calc((100vw - 122px) / 4), (max-width:1520px) calc((100vw - 136px) / 5), 277px';
   const make = (tag, className, text) => {
     const element = document.createElement(tag);
     if (className) element.className = className;
@@ -117,7 +119,13 @@ window.mountWorkGallery = ({ config, safeUrl, youtubeId, loadYoutube, youtubeLin
         const image = make('img');
         image.alt = generatedCover ? '' : item.alt || titleOf(item);
         image.loading = 'lazy'; image.decoding = 'async';
-        if (Number(item.width) > 0 && Number(item.height) > 0) { image.width = item.width; image.height = item.height; }
+        const asset = imageAssets[item.type === 'photo' ? item.src : item.poster];
+        if (asset) {
+          image.width = asset.width; image.height = asset.height;
+          image.srcset = asset.variants.map(variant => `${variant.src} ${variant.width}w`).join(', ');
+          image.sizes = gallerySizes;
+          poster = (asset.variants.find(variant => variant.width >= 640) || asset.variants.at(-1)).src;
+        } else if (Number(item.width) > 0 && Number(item.height) > 0) { image.width = item.width; image.height = item.height; }
         if (generatedCover) {
           image.referrerPolicy = 'no-referrer';
           const fallback = safeUrl(config.videoCoverFallback);
@@ -180,7 +188,12 @@ window.mountWorkGallery = ({ config, safeUrl, youtubeId, loadYoutube, youtubeLin
     if (item.placeholder) {
       media.append(make('p', 'viewer-coming-soon', item.type === 'photo' ? 'This photograph is coming soon.' : 'This video is coming soon.'));
     } else if (item.type === 'photo') {
-      const image = make('img'); image.src = safeUrl(item.fullSrc) ? item.fullSrc : item.src;
+      const image = make('img');
+      const source = safeUrl(item.fullSrc) ? item.fullSrc : item.src;
+      const asset = imageAssets[source];
+      image.src = asset ? asset.viewer.src : source;
+      image.decoding = 'async';
+      if (asset) { image.width = asset.viewer.width; image.height = asset.viewer.height; }
       image.alt = item.alt || titleOf(item); media.append(image);
     } else {
       const id = youtubeId(item.youtubeUrl);
@@ -191,7 +204,7 @@ window.mountWorkGallery = ({ config, safeUrl, youtubeId, loadYoutube, youtubeLin
       } else if (safeUrl(item.src)) {
         const video = make('video'); video.src = item.src;
         video.controls = true; video.playsInline = true; video.preload = 'metadata';
-        if (safeUrl(item.poster)) video.poster = item.poster;
+        if (safeUrl(item.poster)) video.poster = imageAssets[item.poster]?.variants.at(-1)?.src || item.poster;
         media.append(video);
       } else {
         const link = externalVideoLink(item.externalUrl);

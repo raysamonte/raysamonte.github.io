@@ -4,6 +4,8 @@ Blue portfolio with responsive layouts, device-aware light/dark themes, a YouTub
 
 ## Preview
 
+Images now use generated responsive WebP copies while keeping originals intact. See `IMAGE-OPTIMIZATION.md` for results, regeneration steps and verification limits. Include `image-manifest.js` and `assets/optimized/` when publishing the optimized version.
+
 The main menu is **About → Work**; contact and résumé actions remain in the fixed bottom bar. About Me now uses a rounded grayscale portrait on the left, a vertical divider and the biography on the right. The heading uses the same sans-serif size and weight as Featured Showreel. The layout stacks on phones.
 
 The user's updated biography in `index.html` is preserved. The current About Me portrait is a labeled sample: replace `assets/portrait-2.jpg` in the `.about-portrait` image with your own photo and update the alt text and caption.

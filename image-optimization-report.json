@@ -1,0 +1,21 @@
+{
+  "gallery": {
+    "images": 54,
+    "originalBytes": 172576748,
+    "at640Bytes": 1904840,
+    "reductionPercent": 98.9
+  },
+  "hero": {
+    "images": 1,
+    "originalBytes": 6013106,
+    "at640Bytes": 25916,
+    "reductionPercent": 99.6
+  },
+  "portrait": {
+    "images": 1,
+    "originalBytes": 2130426,
+    "at640Bytes": 16682,
+    "reductionPercent": 99.2
+  },
+  "note": "File-size comparison, not a browser timing measurement. Responsive selection depends on viewport and pixel density; only near-viewport thumbnails load initially."
+}
